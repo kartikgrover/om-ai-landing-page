@@ -32,6 +32,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+    <!-- kab_hero_1 test (2026-12-21): sticky 50/50 arm set before first paint; the control arm restores the old hero. -->
+    <script>
+    (function(){var k='om_kab_hero_1',a;try{a=localStorage.getItem(k)}catch(e){}if(a!=='new'&&a!=='control'){a=Math.random()<0.5?'new':'control';try{localStorage.setItem(k,a)}catch(e){}}var h=document.documentElement;h.setAttribute('data-kab-arm',a);if(a==='control')h.classList.add('kab-ctl')})();
+    </script>
     <link rel="stylesheet" href="/styles/bootstrap-subset.min.css?v=1">
     <link rel="stylesheet" href="/styles/styles.min.css?v=74">
     <link rel="stylesheet" href="/styles/icons.min.css?v=1" media="print" onload="this.media='all'">
@@ -227,6 +231,21 @@
             margin-bottom: 0;
             font-size: 1rem;
         }
+        /* kab_hero_1: compact hero by default; html.kab-ctl (control arm) restores the old one. */
+        .hero-section.kab-hero { padding: 1.25rem 0 0; }
+        .kab-line { margin: 0.6rem 0 0; }
+        .kab-ctl-only { display: none; }
+        html:not(.kab-ctl) .kab-hero h1 { font-size: min(calc(1.475rem + 2.7vw), 3.5rem, 6.8vw); }
+        #calculator { padding-top: 1.25rem; }
+        .kab-ctl .hero-section.kab-hero { padding: 3rem 0 2rem; }
+        .kab-ctl .kab-ctl-only { display: block; }
+        .kab-ctl .kab-btns { margin-top: 1.5rem; }
+        .kab-ctl .kab-btns .btn { padding: var(--spacing-md) var(--spacing-xl); font-size: 1.1rem; border-radius: var(--radius-medium); }
+        .kab-ctl .kab-line { margin: 1.5rem 0 1rem; }
+        .kab-ctl #calculator { padding-top: 1.5rem; }
+        .kab-ctl .mw-card { display: flex; flex-direction: column; }
+        .kab-ctl .mw-grid { order: -2; }
+        .kab-ctl .mw-card > .mw-note { order: -1; }
     </style>
 
     <script type="application/ld+json">
@@ -491,34 +510,31 @@
     </nav>
 
     <main id="main-content">
-        <!-- Hero Section -->
-        <section class="hero-section text-center" style="padding: 3rem 0 2rem;">
+        <!-- H1 and the store button, then the calculator with its first input on the first phone screen. -->
+        <section class="hero-section text-center kab-hero">
             <div class="container">
                 <h1 class="display-4 mb-3" style="font-family:'DM Serif Display','DM Serif Fallback','DM Serif Fallback Android',serif;">नौकरी कब मिलेगी? जॉब कब लगेगी?</h1>
-                <p class="lead" style="max-width:720px; margin:0 auto; color:rgba(255,255,255,0.8); font-size:1.25rem;">
+                <p class="lead kab-ctl-only" style="max-width:720px; margin:0 auto; color:rgba(255,255,255,0.8); font-size:1.25rem;">
                     जन्म तिथि से मुफ़्त AI करियर भविष्यवाणी। Om.AI का वैदिक AI आपकी असली कुंडली पढ़ता है — दशम भाव, शनि, गुरु, दशा और दशांश (D10) — और बताता है कि आपकी नौकरी कब लगेगी।
                 </p>
-                <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
-                    <a href="https://play.google.com/store/apps/details?id=com.omai.app&referrer=utm_source%3Dwebsite%26utm_medium%3Dreferral%26utm_campaign%3Dseo_page%26utm_content%3Dhindi_naukri" class="btn btn--primary btn-lg px-4" rel="noopener noreferrer" target="_blank">
+                <div class="d-flex justify-content-center gap-3 flex-wrap kab-btns">
+                    <a href="https://play.google.com/store/apps/details?id=com.omai.app&referrer=utm_source%3Dwebsite%26utm_medium%3Dreferral%26utm_campaign%3Dseo_page%26utm_content%3Dhindi_naukri" class="btn btn--primary px-4" rel="noopener noreferrer" target="_blank">
                         <i class="fab fa-google-play me-2" aria-hidden="true"></i>मुफ़्त रीडिंग — Android
                     </a>
-                    <a href="https://apps.apple.com/us/app/om-ai/id6630366988?pt=127919347&ct=website_hindi_naukri&mt=8" class="btn btn--outline btn-lg px-4" rel="noopener noreferrer" target="_blank">
+                    <a href="https://apps.apple.com/us/app/om-ai/id6630366988?pt=127919347&ct=website_hindi_naukri&mt=8" class="btn btn--outline px-4" rel="noopener noreferrer" target="_blank">
                         <i class="fab fa-apple me-2" aria-hidden="true"></i>मुफ़्त रीडिंग — iOS
                     </a>
                 </div>
-                <p style="color:rgba(255,255,255,0.55); margin-top:1.5rem; font-size:0.95rem;">
+                <p class="kab-line" style="color:rgba(255,255,255,0.55); font-size:0.95rem;">
                     पहली रीडिंग मुफ़्त। हिंदी और English दोनों में। <a href="/career-astrology.html" style="color:#D97757;">Read in English →</a>
                 </p>
-                <!-- The calculator is the page's only thing a stranger can use without installing
-                     anything, and it sits below the fold. Kept as a text link rather than a third
-                     button so it doesn't compete with the store CTAs for the primary click. -->
             </div>
         </section>
 
-        <hr class="divider">
+        <hr class="divider kab-ctl-only">
 
         <!-- Career-window calculator -->
-        <section class="content-section" id="calculator" style="padding-top:1.5rem;">
+        <section class="content-section" id="calculator">
             <div class="container" style="max-width:860px;">
                 <h2>अपनी नौकरी की खिड़की निकालें</h2>
                 <p style="color:rgba(255,255,255,0.75);">
@@ -556,13 +572,12 @@
                         </div>
                     </div>
 
+                    <button id="mw-go" class="btn btn--primary btn-lg w-100 mt-3">नौकरी की खिड़की दिखाएँ</button>
+                    <div id="mw-error" class="mw-error" role="alert" hidden></div>
                     <p class="mw-note">
                         दशम भाव लग्न से तय होता है, और लग्न हर दो घंटे में बदलता है — इसलिए जन्म समय
                         ज़रूरी है। अनुमान लगाने पर उत्तर भरोसेमंद नहीं रहेगा।
                     </p>
-
-                    <button id="mw-go" class="btn btn--primary btn-lg w-100 mt-3">नौकरी की खिड़की दिखाएँ</button>
-                    <div id="mw-error" class="mw-error" role="alert" hidden></div>
                 </div>
 
                 <div id="mw-result" hidden></div>
@@ -1069,6 +1084,7 @@
     </div>
 
     <script src="/assets/js/nav.js?v=4" defer></script>
+    <script src="/assets/js/kab-hero-1.js?v=1" defer></script>
 
     <script>
     (function () {
