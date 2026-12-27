@@ -101,6 +101,16 @@
             letter-spacing: 0.06em;
             margin-bottom: 0.75rem;
         }
+        .y27-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin: 1rem 0 1.25rem; }
+        .y27-table th, .y27-table td { text-align: left; padding: 0.6rem 0.7rem; border-bottom: 1px solid rgba(255,255,255,0.10); color: rgba(255,255,255,0.75); vertical-align: top; }
+        .y27-table thead th, .y27-table tbody th { color: #fff; }
+        @media (max-width: 640px) {
+            .y27-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+            .y27-table, .y27-table tbody, .y27-table tr, .y27-table tbody th, .y27-table td { display: block; }
+            .y27-table tr { border-bottom: 1px solid rgba(255,255,255,0.10); padding: 0.6rem 0; }
+            .y27-table tbody th, .y27-table td { border: 0; padding: 0.1rem 0; }
+            .y27-table td::before { content: attr(data-l) ": "; color: rgba(255,255,255,0.55); }
+        }
         /* Marriage-window calculator */
         .mw-card {
             background: rgba(255,255,255,0.04);
@@ -570,7 +580,7 @@
                 <div class="answer-box">
                     <h3>संक्षिप्त उत्तर</h3>
                     <p style="margin-bottom:0; font-size:1.05rem;">
-                        AI विवाह भविष्यवाणी आपकी विवाह खिड़की को <strong>6-12 महीने की एक specific अवधि</strong> तक संकुचित कर सकती है — सटीक तारीख़ नहीं। यह खिड़की सप्तम भाव से जुड़े ग्रह की महादशा या अंतर्दशा से बनती है; अनुकूल गोचर भी साथ हो तो वह और मज़बूत मानी जाती है। ज़्यादातर लोगों के पास 20-30 की उम्र के बीच <strong>2-3 ऐसी खिड़कियाँ</strong> होती हैं।
+                        शादी उस समय होने की संभावना ज़्यादा होती है जब <strong>सप्तम भाव से जुड़े ग्रह की महादशा या अंतर्दशा</strong> चल रही हो, और सबसे ज़्यादा तब, जब गुरु का अनुकूल गोचर भी साथ हो। यह समय हर कुंडली में अलग होता है और कुछ महीनों से लेकर दो-तीन साल तक का हो सकता है। सटीक तारीख़ कुंडली से नहीं निकलती।
                     </p>
                 </div>
 
@@ -582,7 +592,56 @@
 
         <hr class="divider">
 
-<hr class="divider">
+        <!-- 2027 table + worked example. Table: whole-sign 7th lords and Jupiter's 2027 signs (Swiss positions, backend helper, 2026-12-27). Example: live /api/public/marriage-window output, 2026-12-27. -->
+        <section class="content-section" id="shadi-2027">
+            <div class="container" style="max-width:860px;">
+                <h2>2027 में शादी के योग: लग्न के अनुसार</h2>
+                <p style="color:rgba(255,255,255,0.75);">
+                    2027 में शादी का योग सबसे पहले आपकी दशा से देखा जाता है: क्या इस साल आपके सप्तमेश की, या सप्तम भाव में बैठे या उसे देखने वाले ग्रह की दशा चल रही है? गुरु का सप्तम भाव से गोचर उस दशा को सहारा देता है। नीचे अपना लग्न देखें।
+                </p>
+                <table class="y27-table">
+                    <thead><tr><th scope="col">लग्न</th><th scope="col">सप्तम भाव की राशि</th><th scope="col">सप्तमेश (इनकी दशा देखें)</th><th scope="col">2027 में गुरु सप्तम भाव में</th></tr></thead>
+                    <tbody>
+                            <tr><th scope="row">मेष</th><td data-l="सप्तम भाव">तुला</td><td data-l="सप्तमेश">शुक्र</td><td data-l="2027 में गुरु">सप्तम भाव में नहीं</td></tr>
+                            <tr><th scope="row">वृषभ</th><td data-l="सप्तम भाव">वृश्चिक</td><td data-l="सप्तमेश">मंगल</td><td data-l="2027 में गुरु">सप्तम भाव में नहीं</td></tr>
+                            <tr><th scope="row">मिथुन</th><td data-l="सप्तम भाव">धनु</td><td data-l="सप्तमेश">गुरु</td><td data-l="2027 में गुरु">सप्तम भाव में नहीं</td></tr>
+                            <tr><th scope="row">कर्क</th><td data-l="सप्तम भाव">मकर</td><td data-l="सप्तमेश">शनि</td><td data-l="2027 में गुरु">सप्तम भाव में नहीं</td></tr>
+                            <tr><th scope="row">सिंह</th><td data-l="सप्तम भाव">कुंभ</td><td data-l="सप्तमेश">शनि</td><td data-l="2027 में गुरु">सप्तम भाव में नहीं</td></tr>
+                            <tr><th scope="row">कन्या</th><td data-l="सप्तम भाव">मीन</td><td data-l="सप्तमेश">गुरु</td><td data-l="2027 में गुरु">सप्तम भाव में नहीं</td></tr>
+                            <tr><th scope="row">तुला</th><td data-l="सप्तम भाव">मेष</td><td data-l="सप्तमेश">मंगल</td><td data-l="2027 में गुरु">सप्तम भाव में नहीं</td></tr>
+                            <tr><th scope="row">वृश्चिक</th><td data-l="सप्तम भाव">वृषभ</td><td data-l="सप्तमेश">शुक्र</td><td data-l="2027 में गुरु">सप्तम भाव में नहीं</td></tr>
+                            <tr><th scope="row">धनु</th><td data-l="सप्तम भाव">मिथुन</td><td data-l="सप्तमेश">बुध</td><td data-l="2027 में गुरु">सप्तम भाव में नहीं</td></tr>
+                            <tr><th scope="row">मकर</th><td data-l="सप्तम भाव">कर्क</td><td data-l="सप्तमेश">चंद्र</td><td data-l="2027 में गुरु">जनवरी के अंत से जून के अंत तक</td></tr>
+                            <tr><th scope="row">कुंभ</th><td data-l="सप्तम भाव">सिंह</td><td data-l="सप्तमेश">सूर्य</td><td data-l="2027 में गुरु">जनवरी के अंत तक, फिर जून के अंत से नवंबर के अंत तक</td></tr>
+                            <tr><th scope="row">मीन</th><td data-l="सप्तम भाव">कन्या</td><td data-l="सप्तमेश">बुध</td><td data-l="2027 में गुरु">नवंबर के अंत से</td></tr>
+                    </tbody>
+                </table>
+                <p style="color:rgba(255,255,255,0.75);">
+                    "सप्तम भाव में नहीं" का मतलब यह नहीं कि 2027 में शादी नहीं होगी। दशा अकेले भी खिड़की बनाती है, और गुरु दूसरी तरह से भी साथ देते हैं, जैसा नीचे के उदाहरण में है। चंद्र राशि से भी सप्तम भाव देखा जाता है।
+                </p>
+
+                <h3 style="margin-top:2rem;">उदाहरण: एक कुंडली की विवाह खिड़कियाँ</h3>
+                <p style="color:rgba(255,255,255,0.75);">
+                    यह किसी असली व्यक्ति की कुंडली नहीं है, सिर्फ़ उदाहरण के लिए चुना गया जन्म विवरण है: <strong>12 मार्च 1999, सुबह 9:15, जयपुर</strong>। लग्न मेष है, सप्तम भाव तुला और सप्तमेश शुक्र। ऊपर के कैलकुलेटर ने 27 दिसंबर 2026 को यह बताया:
+                </p>
+                <div class="mw-window">
+                    <span class="mw-tier">सबसे मज़बूत</span>
+                    <h4>जनवरी 2027 – जून 2027</h4>
+                    <ul class="mw-reasons">
+                        <li><strong>दशा:</strong> शुक्र की अंतर्दशा जनवरी 2027 में शुरू होती है, और शुक्र ही सप्तमेश हैं।</li>
+                        <li><strong>गोचर:</strong> गुरु इस समय कर्क राशि में हैं। जन्म के समय शुक्र मीन राशि में थे, और कर्क मीन से त्रिकोण में है। यह विवाह का शास्त्रीय संकेत है।</li>
+                    </ul>
+                </div>
+                <p style="color:rgba(255,255,255,0.75);">
+                    इसी कुंडली की अगली खिड़कियाँ <strong>सितंबर से दिसंबर 2030</strong> और <strong>मार्च 2034 से अप्रैल 2035</strong> हैं। ध्यान दें कि मेष लग्न के लिए 2027 में गुरु सप्तम भाव में नहीं हैं, फिर भी खिड़की बनी, क्योंकि शुक्र की दशा शुरू हुई और गुरु का गोचर शुक्र की जन्म राशि से त्रिकोण में है।
+                </p>
+                <p style="margin-bottom:0;">
+                    आपकी खिड़की आपके अपने जन्म समय से निकलेगी। <a href="#calculator" style="color:#D97757;">अपना जन्म विवरण भरकर देखें</a>।
+                </p>
+            </div>
+        </section>
+
+        <hr class="divider">
 
         <!-- The 5 Things -->
         <section class="content-section">
